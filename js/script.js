@@ -1,10 +1,10 @@
 /**
- * KaryaSite — Main Interactive Script
+ * KaryaSite — Main Interactive Script (v2.0)
  * Mengatur:
  * 1. Konfigurasi dinamis WhatsApp, Instagram, Email
- * 2. Mobile navigation & active nav state
- * 3. Template category filtering & dynamic rendering
- * 4. Template detail modal (termasuk status Live Demo)
+ * 2. Reusable renderers (Services, Portfolio, Pricing, Templates, FAQ)
+ * 3. Mobile navigation & active nav state
+ * 4. Template category filtering & Detail modal
  * 5. Scroll reveal animation & Back to Top button
  * 6. Validasi form kontak & pengiriman ke WhatsApp
  */
@@ -19,12 +19,16 @@
     email: 'halo@karyasite.id',
   };
 
+  const services = Array.isArray(window.SERVICES_DATA) ? window.SERVICES_DATA : [];
+  const portfolio = Array.isArray(window.PORTFOLIO_DATA) ? window.PORTFOLIO_DATA : [];
+  const pricing = Array.isArray(window.PRICING_DATA) ? window.PRICING_DATA : [];
   const templates = Array.isArray(window.TEMPLATES_DATA) ? window.TEMPLATES_DATA : [];
+  const faqs = Array.isArray(window.FAQ_DATA) ? window.FAQ_DATA : [];
 
   /* ==================== HELPERS ==================== */
   function buildWhatsAppUrl(message) {
     const cleanNumber = String(config.whatsappNumber).replace(/[^0-9]/g, '');
-    const encoded = encodeURIComponent(message || 'Halo KaryaSite, saya ingin konsultasi pembuatan website.');
+    const encoded = encodeURIComponent(message || 'Halo KaryaSite, saya ingin konsultasi mengenai pembuatan website.');
     return `https://wa.me/${cleanNumber}?text=${encoded}`;
   }
 
@@ -45,40 +49,189 @@
     const igHandle = `@${String(config.instagramUsername).replace(/^@/, '').trim()}`;
     const defaultWaUrl = buildWhatsAppUrl('Halo KaryaSite, saya ingin konsultasi mengenai pembuatan website.');
 
-    const waLink = document.getElementById('contact-wa-link');
-    const waDisplay = document.getElementById('contact-wa-display');
-    const igLink = document.getElementById('contact-ig-link');
-    const igDisplay = document.getElementById('contact-ig-display');
-    const emailLink = document.getElementById('contact-email-link');
-    const emailDisplay = document.getElementById('contact-email-display');
+    const bindings = [
+      { id: 'contact-wa-link', attr: 'href', val: defaultWaUrl },
+      { id: 'contact-wa-display', prop: 'textContent', val: config.whatsappDisplay },
+      { id: 'contact-ig-link', attr: 'href', val: igUrl },
+      { id: 'contact-ig-display', prop: 'textContent', val: igHandle },
+      { id: 'contact-email-link', attr: 'href', val: `mailto:${config.email}` },
+      { id: 'contact-email-display', prop: 'textContent', val: config.email },
+      { id: 'footer-ig-link', attr: 'href', val: igUrl },
+      { id: 'footer-ig-display', prop: 'textContent', val: igHandle },
+      { id: 'footer-wa-link', attr: 'href', val: defaultWaUrl },
+      { id: 'footer-email-link', attr: 'href', val: `mailto:${config.email}` },
+      { id: 'footer-email-display', prop: 'textContent', val: config.email },
+    ];
 
-    const footerIgLink = document.getElementById('footer-ig-link');
-    const footerIgDisplay = document.getElementById('footer-ig-display');
-    const footerWaLink = document.getElementById('footer-wa-link');
-    const footerEmailLink = document.getElementById('footer-email-link');
-    const footerEmailDisplay = document.getElementById('footer-email-display');
+    bindings.forEach((b) => {
+      const el = document.getElementById(b.id);
+      if (!el) return;
+      if (b.attr) el.setAttribute(b.attr, b.val);
+      if (b.prop) el[b.prop] = b.val;
+    });
 
-    if (waLink) waLink.href = defaultWaUrl;
-    if (waDisplay) waDisplay.textContent = config.whatsappDisplay;
-
-    if (igLink) igLink.href = igUrl;
-    if (igDisplay) igDisplay.textContent = igHandle;
-
-    if (emailLink) emailLink.href = `mailto:${config.email}`;
-    if (emailDisplay) emailDisplay.textContent = config.email;
-
-    if (footerIgLink) footerIgLink.href = igUrl;
-    if (footerIgDisplay) footerIgDisplay.textContent = igHandle;
-    if (footerWaLink) footerWaLink.href = defaultWaUrl;
-    if (footerEmailLink) footerEmailLink.href = `mailto:${config.email}`;
-    if (footerEmailDisplay) footerEmailDisplay.textContent = config.email;
-
-    // Bind WhatsApp triggers on CTA & service cards
     document.querySelectorAll('[data-wa-trigger]').forEach((el) => {
       const msg = el.getAttribute('data-wa-trigger');
       el.setAttribute('href', buildWhatsAppUrl(msg));
       el.setAttribute('target', '_blank');
       el.setAttribute('rel', 'noopener noreferrer');
+    });
+  }
+
+  /* ==================== REUSABLE COMPONENT RENDERERS ==================== */
+  function renderServices() {
+    const grid = document.getElementById('services-grid');
+    if (!grid || !services.length) return;
+
+    grid.innerHTML = services
+      .map(
+        (srv, idx) => `
+      <article class="service-card reveal ${idx % 3 === 1 ? 'reveal--delay-1' : idx % 3 === 2 ? 'reveal--delay-2' : ''}">
+        <div class="service-card__icon">
+          <i data-lucide="${srv.icon}" aria-hidden="true"></i>
+        </div>
+        <h3 class="service-card__title">${srv.title}</h3>
+        <p class="service-card__desc">${srv.description}</p>
+        <ul class="service-card__features">
+          ${(srv.features || [])
+            .map((feat) => `<li><i data-lucide="check" aria-hidden="true"></i><span>${feat}</span></li>`)
+            .join('')}
+        </ul>
+        <a
+          href="${buildWhatsAppUrl(srv.waMessage)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="service-card__link"
+        >
+          <span>Konsultasi Layanan</span>
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </article>
+    `
+      )
+      .join('');
+  }
+
+  function renderPortfolio() {
+    const grid = document.getElementById('portfolio-grid');
+    if (!grid || !portfolio.length) return;
+
+    grid.innerHTML = portfolio
+      .map(
+        (item, idx) => `
+      <article class="portfolio-card reveal ${idx === 1 ? 'reveal--delay-1' : idx === 2 ? 'reveal--delay-2' : ''}">
+        <div class="portfolio-card__media">
+          <img
+            src="${item.image}"
+            alt="Preview ${item.title}"
+            loading="lazy"
+            decoding="async"
+            width="640"
+            height="400"
+          />
+          <span class="badge badge--demo portfolio-card__badge">${item.badge}</span>
+        </div>
+        <div class="portfolio-card__body">
+          <div><span class="badge">${item.category}</span></div>
+          <h3 class="portfolio-card__title">${item.title}</h3>
+          <p class="portfolio-card__desc">${item.description}</p>
+          <div class="portfolio-card__highlights">
+            ${(item.highlights || []).map((h) => `<span>${h}</span>`).join('')}
+          </div>
+          <div class="portfolio-card__actions">
+            <a href="${item.previewUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark btn--sm">
+              <i data-lucide="external-link" aria-hidden="true"></i>
+              <span>Live Preview</span>
+            </a>
+            <a
+              href="${buildWhatsAppUrl(`Halo KaryaSite, saya tertarik dengan contoh ${item.title} dan ingin konsultasi.`)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary btn--sm"
+            >
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <span>Konsultasi</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    `
+      )
+      .join('');
+  }
+
+  function renderPricing() {
+    const grid = document.getElementById('pricing-grid');
+    if (!grid || !pricing.length) return;
+
+    grid.innerHTML = pricing
+      .map(
+        (pkg, idx) => `
+      <article class="pricing-card ${pkg.featured ? 'pricing-card--featured' : ''} reveal ${idx === 1 ? 'reveal--delay-1' : idx === 2 ? 'reveal--delay-2' : ''}">
+        ${pkg.badge ? `<span class="badge badge--accent pricing-card__badge">${pkg.badge}</span>` : ''}
+        <h3 class="pricing-card__name">${pkg.name}</h3>
+        <p class="pricing-card__target">Target: ${pkg.target}</p>
+        <div class="pricing-card__price">${pkg.price}</div>
+        <div class="pricing-card__estimate">
+          <i data-lucide="clock" aria-hidden="true"></i>
+          <span>Estimasi: ${pkg.estimate}</span>
+        </div>
+        <ul class="pricing-card__features">
+          ${(pkg.features || [])
+            .map((feat) => `<li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>${feat}</span></li>`)
+            .join('')}
+        </ul>
+        <a
+          href="${buildWhatsAppUrl(pkg.waMessage)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn ${pkg.featured ? 'btn--accent' : 'btn--primary'} btn--full"
+        >
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Pilih Paket</span>
+        </a>
+      </article>
+    `
+      )
+      .join('');
+  }
+
+  function initFaq() {
+    const list = document.getElementById('faq-list');
+    if (!list || !faqs.length) return;
+
+    list.innerHTML = faqs
+      .map(
+        (item, index) => `
+      <div class="faq-item ${index === 0 ? 'is-open' : ''}">
+        <button
+          type="button"
+          class="faq-question"
+          aria-expanded="${index === 0 ? 'true' : 'false'}"
+          aria-controls="faq-answer-${index}"
+        >
+          <span>${item.question}</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="faq-answer" id="faq-answer-${index}" ${index === 0 ? '' : 'hidden'}>
+          <p>${item.answer}</p>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('.faq-question');
+      if (!btn) return;
+
+      const item = btn.closest('.faq-item');
+      const answer = document.getElementById(btn.getAttribute('aria-controls'));
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      if (item) item.classList.toggle('is-open', !isExpanded);
+      if (answer) answer.hidden = isExpanded;
     });
   }
 
@@ -117,15 +270,10 @@
       });
     }
 
-    // Sticky scroll state & Back to Top visibility
     function handleScroll() {
       const scrollY = window.scrollY;
-      if (navbar) {
-        navbar.classList.toggle('is-scrolled', scrollY > 16);
-      }
-      if (backToTop) {
-        backToTop.classList.toggle('is-visible', scrollY > 420);
-      }
+      if (navbar) navbar.classList.toggle('is-scrolled', scrollY > 16);
+      if (backToTop) backToTop.classList.toggle('is-visible', scrollY > 420);
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -137,7 +285,6 @@
       });
     }
 
-    // Highlight active section in navbar
     const sections = document.querySelectorAll('main section[id]');
     if ('IntersectionObserver' in window && sections.length > 0) {
       const navObserver = new IntersectionObserver(
@@ -146,8 +293,7 @@
             if (entry.isIntersecting) {
               const id = entry.target.getAttribute('id');
               navLinks.forEach((link) => {
-                const href = link.getAttribute('href');
-                link.classList.toggle('is-active', href === `#${id}`);
+                link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
               });
             }
           });
@@ -166,10 +312,10 @@
     card.className = 'template-card';
     card.setAttribute('data-category', template.category);
 
-    const demoControl = hasDemo
+    const previewControl = hasDemo
       ? `<a href="${template.demoUrl}" class="btn btn--outline-dark btn--sm" target="_blank" rel="noopener noreferrer">
            <i data-lucide="external-link" aria-hidden="true"></i>
-           <span>Live Demo</span>
+           <span>Live Preview</span>
          </a>`
       : `<button type="button" class="btn btn--outline-dark btn--sm is-disabled" disabled aria-disabled="true" title="Demo belum tersedia">
            <i data-lucide="clock" aria-hidden="true"></i>
@@ -183,6 +329,7 @@
           alt="Preview ${template.name}"
           class="template-card__img"
           loading="lazy"
+          decoding="async"
           width="640"
           height="400"
         />
@@ -190,16 +337,23 @@
       <div class="template-card__body">
         <div class="template-card__meta">
           <span class="badge">${template.category}</span>
-          <span class="template-card__status">${hasDemo ? 'Demo Tersedia' : 'Segera Hadir'}</span>
+          <button type="button" class="template-card__status" data-detail-id="${template.id}" style="color: var(--color-blue); text-decoration: underline;">
+            Lihat Detail
+          </button>
         </div>
         <h3 class="template-card__title">${template.name}</h3>
         <p class="template-card__desc">${template.description}</p>
         <div class="template-card__actions">
-          ${demoControl}
-          <button type="button" class="btn btn--primary btn--sm" data-detail-id="${template.id}">
-            <i data-lucide="eye" aria-hidden="true"></i>
-            <span>Detail Template</span>
-          </button>
+          ${previewControl}
+          <a
+            href="${buildWhatsAppUrl(`Halo KaryaSite, saya tertarik dengan template "${template.name}" (${template.category}) dan ingin konsultasi.`)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--sm"
+          >
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            <span>Konsultasi</span>
+          </a>
         </div>
       </div>
     `;
@@ -215,11 +369,7 @@
     if (!grid) return;
 
     function renderTemplates(category) {
-      const filtered =
-        category === 'All'
-          ? templates
-          : templates.filter((item) => item.category === category);
-
+      const filtered = category === 'All' ? templates : templates.filter((item) => item.category === category);
       grid.innerHTML = '';
 
       if (filtered.length === 0) {
@@ -227,9 +377,7 @@
       } else {
         if (emptyState) emptyState.hidden = true;
         const fragment = document.createDocumentFragment();
-        filtered.forEach((template) => {
-          fragment.appendChild(createTemplateCard(template));
-        });
+        filtered.forEach((template) => fragment.appendChild(createTemplateCard(template)));
         grid.appendChild(fragment);
       }
 
@@ -239,27 +387,20 @@
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const selectedCategory = btn.getAttribute('data-category') || 'All';
-
         filterButtons.forEach((b) => {
           const isSelected = b === btn;
           b.classList.toggle('is-active', isSelected);
           b.setAttribute('aria-selected', String(isSelected));
         });
-
         renderTemplates(selectedCategory);
       });
     });
 
-    // Event delegation for Detail Template buttons
     grid.addEventListener('click', (e) => {
       const detailBtn = e.target.closest('[data-detail-id]');
       if (!detailBtn) return;
-
-      const templateId = detailBtn.getAttribute('data-detail-id');
-      const found = templates.find((t) => t.id === templateId);
-      if (found) {
-        openTemplateModal(found, detailBtn);
-      }
+      const found = templates.find((t) => t.id === detailBtn.getAttribute('data-detail-id'));
+      if (found) openTemplateModal(found, detailBtn);
     });
 
     renderTemplates('All');
@@ -290,18 +431,8 @@
     if (modalCategory) modalCategory.textContent = template.category;
     if (modalTitle) modalTitle.textContent = template.name;
     if (modalDesc) modalDesc.textContent = template.description;
-
-    if (modalFeatures) {
-      modalFeatures.innerHTML = (template.features || [])
-        .map((feat) => `<li>${feat}</li>`)
-        .join('');
-    }
-
-    if (modalTech) {
-      modalTech.innerHTML = (template.techStack || [])
-        .map((tech) => `<span class="tech-pill">${tech}</span>`)
-        .join('');
-    }
+    if (modalFeatures) modalFeatures.innerHTML = (template.features || []).map((f) => `<li>${f}</li>`).join('');
+    if (modalTech) modalTech.innerHTML = (template.techStack || []).map((t) => `<span class="tech-pill">${t}</span>`).join('');
 
     const hasDemo = Boolean(template.demoUrl && template.demoUrl.trim() !== '');
     if (modalDemoBtn) {
@@ -310,7 +441,7 @@
         modalDemoBtn.classList.remove('is-disabled');
         modalDemoBtn.removeAttribute('aria-disabled');
         modalDemoBtn.removeAttribute('tabindex');
-        modalDemoBtn.innerHTML = '<i data-lucide="external-link" aria-hidden="true"></i><span>Live Demo</span>';
+        modalDemoBtn.innerHTML = '<i data-lucide="external-link" aria-hidden="true"></i><span>Live Preview</span>';
       } else {
         modalDemoBtn.removeAttribute('href');
         modalDemoBtn.classList.add('is-disabled');
@@ -336,10 +467,8 @@
   function closeTemplateModal() {
     const modal = document.getElementById('template-modal');
     if (!modal || modal.hidden) return;
-
     modal.hidden = true;
     document.body.classList.remove('modal-open');
-
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
     }
@@ -349,23 +478,15 @@
     const modal = document.getElementById('template-modal');
     if (!modal) return;
 
-    modal.querySelectorAll('[data-modal-close]').forEach((el) => {
-      el.addEventListener('click', closeTemplateModal);
-    });
-
+    modal.querySelectorAll('[data-modal-close]').forEach((el) => el.addEventListener('click', closeTemplateModal));
     const demoBtn = document.getElementById('modal-demo-btn');
     if (demoBtn) {
       demoBtn.addEventListener('click', (e) => {
-        if (demoBtn.classList.contains('is-disabled')) {
-          e.preventDefault();
-        }
+        if (demoBtn.classList.contains('is-disabled')) e.preventDefault();
       });
     }
-
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) {
-        closeTemplateModal();
-      }
+      if (e.key === 'Escape' && !modal.hidden) closeTemplateModal();
     });
   }
 
@@ -388,7 +509,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
 
     revealEls.forEach((el) => observer.observe(el));
@@ -418,39 +539,25 @@
 
     function validateForm() {
       let isValid = true;
-      const nameVal = nameInput.value.trim();
-      const emailVal = emailInput.value.trim();
-      const serviceVal = serviceInput.value.trim();
-      const messageVal = messageInput.value.trim();
-
-      if (nameVal.length < 2) {
+      if (nameInput.value.trim().length < 2) {
         setFieldError(nameInput, errorName, 'Mohon isi nama lengkap Anda (minimal 2 karakter).');
         isValid = false;
-      } else {
-        setFieldError(nameInput, errorName, '');
-      }
+      } else setFieldError(nameInput, errorName, '');
 
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(emailVal)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
         setFieldError(emailInput, errorEmail, 'Mohon masukkan alamat email yang valid.');
         isValid = false;
-      } else {
-        setFieldError(emailInput, errorEmail, '');
-      }
+      } else setFieldError(emailInput, errorEmail, '');
 
-      if (!serviceVal) {
-        setFieldError(serviceInput, errorService, 'Silakan pilih jenis kebutuhan website.');
+      if (!serviceInput.value.trim()) {
+        setFieldError(serviceInput, errorService, 'Silakan pilih layanan atau paket.');
         isValid = false;
-      } else {
-        setFieldError(serviceInput, errorService, '');
-      }
+      } else setFieldError(serviceInput, errorService, '');
 
-      if (messageVal.length < 10) {
+      if (messageInput.value.trim().length < 10) {
         setFieldError(messageInput, errorMessage, 'Ceritakan kebutuhan Anda minimal 10 karakter.');
         isValid = false;
-      } else {
-        setFieldError(messageInput, errorMessage, '');
-      }
+      } else setFieldError(messageInput, errorMessage, '');
 
       return isValid;
     }
@@ -458,9 +565,7 @@
     [nameInput, emailInput, serviceInput, messageInput].forEach((input) => {
       if (!input) return;
       input.addEventListener('input', () => {
-        if (input.classList.contains('is-invalid')) {
-          validateForm();
-        }
+        if (input.classList.contains('is-invalid')) validateForm();
       });
     });
 
@@ -469,31 +574,33 @@
       if (!validateForm()) return;
 
       const waMessage = [
-        `Halo KaryaSite, saya ingin konsultasi pembuatan website.`,
-        ``,
+        'Halo KaryaSite, saya ingin konsultasi pembuatan website.',
+        '',
         `Nama: ${nameInput.value.trim()}`,
         `Email: ${emailInput.value.trim()}`,
-        `Layanan: ${serviceInput.value.trim()}`,
+        `Kebutuhan/Paket: ${serviceInput.value.trim()}`,
         `Pesan: ${messageInput.value.trim()}`,
       ].join('\n');
 
-      const waUrl = buildWhatsAppUrl(waMessage);
-
       if (feedback) {
         feedback.hidden = false;
-        feedback.textContent = 'Data valid! Mengarahkan Anda ke WhatsApp KaryaSite...';
+        feedback.textContent = 'Data valid! Membuka WhatsApp KaryaSite...';
       }
 
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      window.open(buildWhatsAppUrl(waMessage), '_blank', 'noopener,noreferrer');
       form.reset();
     });
   }
 
   /* ==================== INIT ==================== */
   document.addEventListener('DOMContentLoaded', () => {
+    renderServices();
+    renderPortfolio();
+    renderPricing();
+    initTemplates();
+    initFaq();
     hydrateContactLinks();
     initNavigation();
-    initTemplates();
     initModalEvents();
     initScrollReveal();
     initContactForm();

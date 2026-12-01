@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karyasiteid.vercel.app/sitemap.xml

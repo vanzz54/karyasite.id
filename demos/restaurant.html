@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: Restaurant &amp; Coffee Shop Website — KaryaSite</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #FAF7F2; --dark: #2C1E16; --accent: #B45309; --muted: #6B5B50; --card: #FFFFFF; --border: #EADFD3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
+    .demo-bar { background: #0B1633; color: #fff; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.875rem; position: sticky; top: 0; z-index: 100; }
+    .demo-bar__left { display: flex; align-items: center; gap: 10px; }
+    .demo-pill { background: #FACC15; color: #0B1633; font-weight: 700; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; }
+    .demo-bar__actions { display: flex; gap: 10px; }
+    .demo-btn { padding: 7px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.82rem; }
+    .demo-btn--back { background: rgba(255,255,255,0.12); color: #fff; }
+    .demo-btn--order { background: #2563EB; color: #fff; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header.site-nav { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--dark); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .hero { padding: 56px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: var(--muted); margin-bottom: 24px; max-width: 480px; }
+    .btn-primary { display: inline-block; background: var(--accent); color: #fff; padding: 13px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+    .hero-card { background: linear-gradient(135deg, #3E2723, #795548); color: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 20px 40px rgba(44,30,22,0.16); }
+    .hero-card span { display: inline-block; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; margin-bottom: 14px; }
+    .section { padding: 56px 0; }
+    .section-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .menu-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .menu-item__top { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 6px; }
+    .menu-item__price { color: var(--accent); }
+    .menu-item__desc { font-size: 0.88rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 768px) { .hero { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-bar__left">
+      <span class="demo-pill">DEMO PREVIEW</span>
+      <span>Template Restaurant &amp; Coffee Shop oleh KaryaSite</span>
+    </div>
+    <div class="demo-bar__actions">
+      <a href="../index.html#templates" class="demo-btn demo-btn--back">Kembali ke KaryaSite</a>
+      <a id="demo-order-wa" href="#" target="_blank" rel="noopener noreferrer" class="demo-btn demo-btn--order">Pesan Template Ini</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="site-nav">
+      <div class="logo">Senja Roastery</div>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#reservasi">Reservasi</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Cita Rasa Kopi Pilihan &amp; Hidangan Hangat Setiap Hari.</h1>
+        <p>Contoh tampilan website restoran dan kedai kopi yang dirancang untuk memudahkan pelanggan melihat menu dan melakukan reservasi meja.</p>
+        <a href="#menu" class="btn-primary">Lihat Daftar Menu</a>
+      </div>
+      <div class="hero-card">
+        <span>Jam Operasional</span>
+        <h2 style="margin-bottom:8px;">Buka Setiap Hari</h2>
+        <p style="opacity:.85; font-size:0.95rem;">Senin – Minggu: 08.00 – 22.00 WIB<br>Tersedia area indoor, outdoor, dan reservasi acara.</p>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <h2 class="section-title">Menu Pilihan</h2>
+      <p class="section-sub">Klik kategori untuk menyaring menu (simulasi fitur interaktif).</p>
+      <div class="tabs" id="menu-tabs">
+        <button type="button" class="tab active" data-cat="All">Semua</button>
+        <button type="button" class="tab" data-cat="Coffee">Coffee</button>
+        <button type="button" class="tab" data-cat="Non-Coffee">Non-Coffee</button>
+        <button type="button" class="tab" data-cat="Food">Makanan</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <section class="section" id="reservasi" style="text-align:center; background:#fff; border:1px solid var(--border); border-radius:20px; padding:40px 24px; margin-bottom:48px;">
+      <h2 class="section-title">Ingin Website Seperti Ini untuk Usaha Kuliner Anda?</h2>
+      <p class="section-sub" style="margin-bottom:20px;">Konsultasikan kebutuhan warna, foto menu, dan fitur pemesanan bersama KaryaSite.</p>
+      <a id="demo-cta-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Konsultasi via WhatsApp</a>
+    </section>
+
+    <footer>
+      <p>Halaman ini adalah <strong>Demo Konsep</strong> oleh KaryaSite. Konten menu di atas bersifat ilustratif.</p>
+    </footer>
+  </div>
+
+  <script src="../js/templates.js"></script>
+  <script>
+    const menuItems = [
+      { name: 'Kopi Susu Senja', cat: 'Coffee', price: 'Rp24.000', desc: 'Espresso house blend dengan susu segar dan gula aren.' },
+      { name: 'Manual Brew V60', cat: 'Coffee', price: 'Rp28.000', desc: 'Seduhan kopi single origin pilihan dengan karakter bersih.' },
+      { name: 'Matcha Latte', cat: 'Non-Coffee', price: 'Rp26.000', desc: 'Teh hijau Jepang lembut berpadu dengan susu creamy.' },
+      { name: 'Croissant Butter', cat: 'Food', price: 'Rp22.000', desc: 'Pastry renyah berlapis mentega hangat setiap pagi.' },
+      { name: 'Pasta Aglio Olio', cat: 'Food', price: 'Rp38.000', desc: 'Spaghetti tumis bawang putih, cabai kering, dan rempah.' },
+    ];
+    const grid = document.getElementById('menu-grid');
+    function render(cat) {
+      const list = cat === 'All' ? menuItems : menuItems.filter(i => i.cat === cat);
+      grid.innerHTML = list.map(i => `
+        <article class="menu-item">
+          <div class="menu-item__top"><span>${i.name}</span><span class="menu-item__price">${i.price}</span></div>
+          <p class="menu-item__desc">${i.desc}</p>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('#menu-tabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#menu-tabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.cat);
+      });
+    });
+    render('All');
+
+    const num = (window.SITE_CONFIG && window.SITE_CONFIG.whatsappNumber) || '6281234567890';
+    const waUrl = `https://wa.me/${num}?text=${encodeURIComponent('Halo KaryaSite, saya tertarik dengan Demo Template Restaurant & Coffee Shop.')}`;
+    document.getElementById('demo-order-wa').href = waUrl;
+    document.getElementById('demo-cta-wa').href = waUrl;
+  </script>
+</body>
+</html>

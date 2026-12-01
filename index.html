@@ -3,27 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KaryaSite — Dari Ide Menjadi Website | Jasa Pembuatan Website Profesional</title>
+  <title>KaryaSite — Jasa Pembuatan Website Profesional untuk UMKM &amp; Bisnis</title>
   <meta
     name="description"
-    content="KaryaSite membantu UMKM, pemilik bisnis, perusahaan, kreator, dan freelancer mewujudkan ide menjadi website modern, profesional, dan responsif."
+    content="Jasa pembuatan website profesional untuk UMKM, bisnis lokal, perusahaan, dan kreator. Tersedia paket website mulai Rp499.000 dengan desain modern dan mobile responsive."
   />
   <meta
     name="keywords"
-    content="jasa pembuatan website, KaryaSite, website company profile, landing page, toko online, portfolio, katalog produk, template website"
+    content="jasa pembuatan website, jasa website UMKM, jasa pembuatan website bisnis, jasa website profesional, pembuatan website toko online, KaryaSite"
   />
   <meta name="author" content="KaryaSite" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0B1633" />
 
-  <!-- Open Graph / Social Meta Tags -->
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://karyasiteid.vercel.app/" />
+
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="KaryaSite — Dari Ide Menjadi Website." />
+  <meta property="og:url" content="https://karyasiteid.vercel.app/" />
+  <meta property="og:title" content="KaryaSite — Jasa Pembuatan Website Profesional untuk Bisnis" />
   <meta
     property="og:description"
-    content="Bangun kehadiran digital bisnismu bersama KaryaSite. Website modern, profesional, responsif, dan sesuai kebutuhan bisnis Anda."
+    content="Bangun kehadiran digital bisnismu bersama KaryaSite. Solusi jasa website UMKM, company profile, landing page, dan toko online mulai Rp499.000."
   />
+  <meta property="og:image" content="https://karyasiteid.vercel.app/assets/logo/karyasite-logo-original.jpg" />
   <meta property="og:site_name" content="KaryaSite" />
   <meta property="og:locale" content="id_ID" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KaryaSite — Jasa Pembuatan Website Profesional untuk Bisnis" />
+  <meta
+    name="twitter:description"
+    content="Dari Ide Menjadi Website. Solusi website modern, mobile responsive, dan transparan untuk UMKM serta bisnis lokal."
+  />
+  <meta name="twitter:image" content="https://karyasiteid.vercel.app/assets/logo/karyasite-logo-original.jpg" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
@@ -38,12 +53,25 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "KaryaSite",
+      "url": "https://karyasiteid.vercel.app/",
+      "slogan": "Dari Ide Menjadi Website.",
+      "description": "Penyedia jasa pembuatan website profesional untuk membantu UMKM, bisnis lokal, perusahaan, kreator, dan individu berkembang secara digital.",
+      "areaServed": "Indonesia",
+      "priceRange": "Rp499.000 - Rp1.499.000+"
+    }
+  </script>
 </head>
 <body>
-  <!-- Skip to Main Content -->
   <a class="skip-link" href="#home">Langsung ke konten utama</a>
 
-  <!-- ==================== NAVBAR ==================== -->
+  <!-- ==================== A. NAVBAR ==================== -->
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
       <a href="#home" class="brand" aria-label="KaryaSite Home">
@@ -62,12 +90,15 @@
           <li><a href="#home" class="nav__link is-active">Home</a></li>
           <li><a href="#about" class="nav__link">About</a></li>
           <li><a href="#services" class="nav__link">Services</a></li>
+          <li><a href="#portfolio" class="nav__link">Portfolio</a></li>
+          <li><a href="#pricing" class="nav__link">Pricing</a></li>
           <li><a href="#templates" class="nav__link">Templates</a></li>
+          <li><a href="#faq" class="nav__link">FAQ</a></li>
           <li><a href="#contact" class="nav__link">Contact</a></li>
         </ul>
         <a
           href="#contact"
-          class="btn btn--primary btn--sm nav__cta-mobile"
+          class="btn btn--accent btn--sm nav__cta-mobile"
           data-wa-trigger="Halo KaryaSite, saya ingin konsultasi mengenai pembuatan website."
         >
           <i data-lucide="message-circle" aria-hidden="true"></i>
@@ -78,7 +109,7 @@
       <div class="navbar__actions">
         <a
           href="#contact"
-          class="btn btn--primary btn--sm navbar__cta"
+          class="btn btn--accent btn--sm navbar__cta"
           data-wa-trigger="Halo KaryaSite, saya ingin konsultasi mengenai pembuatan website."
         >
           <i data-lucide="message-circle" aria-hidden="true"></i>
@@ -102,7 +133,7 @@
   </header>
 
   <main>
-    <!-- ==================== HERO SECTION ==================== -->
+    <!-- ==================== B. HERO SECTION ==================== -->
     <section class="hero" id="home">
       <div class="hero__bg-glow" aria-hidden="true"></div>
       <div class="container hero__grid">
@@ -112,40 +143,39 @@
             <span>Dari Ide Menjadi Website.</span>
           </div>
           <h1 class="hero__title">
-            Bangun Kehadiran Digital Bisnismu Bersama <span class="text-gradient">KaryaSite.</span>
+            Website Profesional untuk Bisnis yang Ingin <span class="text-accent">Berkembang.</span>
           </h1>
           <p class="hero__subtitle">
-            Kami membantu mewujudkan ide menjadi website modern, profesional, dan sesuai kebutuhan bisnis Anda.
+            Bangun kehadiran digital bisnismu bersama KaryaSite. Solusi website modern, responsif, dan sesuai kebutuhan bisnis.
           </p>
           <div class="hero__actions">
-            <a href="#templates" class="btn btn--primary btn--lg">
-              <span>Jelajahi Template</span>
-              <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </a>
             <a
               href="#contact"
-              class="btn btn--outline-light btn--lg"
-              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi sekarang untuk pembuatan website."
+              class="btn btn--accent btn--lg"
+              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi gratis mengenai pembuatan website."
             >
-              <i data-lucide="message-square" aria-hidden="true"></i>
-              <span>Konsultasi Sekarang</span>
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <span>Konsultasi Gratis</span>
+            </a>
+            <a href="#portfolio" class="btn btn--outline-light btn--lg">
+              <span>Lihat Portofolio</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
             </a>
           </div>
           <div class="hero__audience">
-            <span class="hero__audience-label">Dirancang untuk:</span>
+            <span class="hero__audience-label">Cocok untuk:</span>
             <ul class="hero__audience-tags">
               <li>UMKM</li>
-              <li>Bisnis &amp; Perusahaan</li>
-              <li>Kreator</li>
-              <li>Freelancer</li>
+              <li>Bisnis Lokal</li>
+              <li>Perusahaan</li>
+              <li>Kreator &amp; Freelancer</li>
             </ul>
           </div>
         </div>
 
-        <!-- Laptop & Smartphone Visual Mockup -->
+        <!-- Visual Mockup Laptop & Smartphone -->
         <div class="hero__visual reveal reveal--delay-1" aria-hidden="true">
           <div class="device-showcase">
-            <!-- Laptop Mockup -->
             <div class="laptop">
               <div class="laptop__screen">
                 <div class="mockup-browser">
@@ -153,7 +183,7 @@
                     <div class="mockup-browser__dots">
                       <span></span><span></span><span></span>
                     </div>
-                    <div class="mockup-browser__url">karyasite.id/preview</div>
+                    <div class="mockup-browser__url">karyasiteid.vercel.app</div>
                   </div>
                   <div class="mockup-browser__body">
                     <div class="mockup-nav">
@@ -168,7 +198,7 @@
                         <div class="mockup-line mockup-line--lg"></div>
                         <div class="mockup-line mockup-line--md"></div>
                         <div class="mockup-btn-row">
-                          <div class="mockup-btn mockup-btn--primary"></div>
+                          <div class="mockup-btn mockup-btn--accent"></div>
                           <div class="mockup-btn mockup-btn--ghost"></div>
                         </div>
                       </div>
@@ -201,7 +231,6 @@
               </div>
             </div>
 
-            <!-- Smartphone Mockup -->
             <div class="phone">
               <div class="phone__notch"></div>
               <div class="phone__screen">
@@ -213,7 +242,7 @@
                   <div class="mockup-pill"></div>
                   <div class="mockup-line mockup-line--lg"></div>
                   <div class="mockup-line mockup-line--sm"></div>
-                  <div class="mockup-btn mockup-btn--primary"></div>
+                  <div class="mockup-btn mockup-btn--accent"></div>
                 </div>
                 <div class="phone-ui__list">
                   <div class="phone-ui__item">
@@ -238,14 +267,61 @@
       </div>
     </section>
 
+    <!-- ==================== C. TRUST SECTION ==================== -->
+    <section class="trust" aria-label="Keunggulan Utama KaryaSite">
+      <div class="container">
+        <div class="trust__grid">
+          <div class="trust-item reveal">
+            <div class="trust-item__icon">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 class="trust-item__title">Desain Modern</h2>
+              <p class="trust-item__desc">Tampilan bersih dan profesional yang memperkuat citra usaha Anda.</p>
+            </div>
+          </div>
+
+          <div class="trust-item reveal reveal--delay-1">
+            <div class="trust-item__icon">
+              <i data-lucide="smartphone" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 class="trust-item__title">Mobile Responsive</h2>
+              <p class="trust-item__desc">Nyaman dibuka dari HP, tablet, maupun desktop tanpa berantakan.</p>
+            </div>
+          </div>
+
+          <div class="trust-item reveal reveal--delay-1">
+            <div class="trust-item__icon">
+              <i data-lucide="git-branch" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 class="trust-item__title">Proses Terstruktur</h2>
+              <p class="trust-item__desc">Tahapan kerja jelas dari konsultasi, desain, review, hingga tayang.</p>
+            </div>
+          </div>
+
+          <div class="trust-item reveal reveal--delay-2">
+            <div class="trust-item__icon">
+              <i data-lucide="messages-square" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 class="trust-item__title">Konsultasi Personal</h2>
+              <p class="trust-item__desc">Diskusi ramah untuk menyesuaikan website dengan karakter bisnis Anda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== ABOUT SECTION ==================== -->
     <section class="section about" id="about">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">Tentang Kami</span>
-          <h2 class="section-title">Kenalan dengan KaryaSite</h2>
+          <span class="section-tag">Tentang KaryaSite</span>
+          <h2 class="section-title">Mitra Digital Ramah untuk UMKM &amp; Bisnis Lokal</h2>
           <p class="section-desc">
-            KaryaSite adalah brand jasa pembuatan website yang berfokus membantu bisnis dan individu membangun kehadiran digital melalui website yang modern, menarik, dan fungsional.
+            KaryaSite adalah penyedia jasa pembuatan website profesional yang membantu UMKM, bisnis lokal, perusahaan, kreator, dan individu membangun kehadiran digital yang terpercaya.
           </p>
         </div>
 
@@ -256,7 +332,7 @@
             </div>
             <h3 class="about-card__title">Visi KaryaSite</h3>
             <p class="about-card__text">
-              Menjadi mitra digital tepercaya yang memudahkan UMKM, pelaku bisnis, perusahaan, dan individu memiliki website profesional yang relevan dengan perkembangan zaman.
+              Membantu lebih banyak pelaku usaha dan kreator memiliki website profesional yang mudah diakses, rapi, dan mendukung pertumbuhan bisnis di era digital.
             </p>
           </article>
 
@@ -266,9 +342,9 @@
             </div>
             <h3 class="about-card__title">Misi KaryaSite</h3>
             <ul class="about-card__list">
-              <li>Menghadirkan desain website yang bersih, modern, dan mudah digunakan.</li>
-              <li>Menyediakan pilihan template serta layanan custom yang fleksibel sesuai kebutuhan.</li>
-              <li>Mengedepankan komunikasi yang ramah, jelas, dan solutif di setiap tahap pengerjaan.</li>
+              <li>Menyediakan paket pembuatan website yang jelas, transparan, dan terjangkau bagi UMKM.</li>
+              <li>Merancang antarmuka modern yang fokus pada kenyamanan pengunjung di perangkat mobile.</li>
+              <li>Mendampingi proses dari ide awal hingga website siap digunakan.</li>
             </ul>
           </article>
 
@@ -278,266 +354,125 @@
             </div>
             <h3 class="about-card__title">Nilai Utama Brand</h3>
             <ul class="about-card__values">
-              <li><strong>Profesional</strong> — Standar kualitas visual dan struktur kode yang rapi.</li>
-              <li><strong>Transparan</strong> — Alur pengerjaan jelas dari awal hingga website siap tayang.</li>
-              <li><strong>Ramah &amp; Adaptif</strong> — Terbuka terhadap diskusi dan penyesuaian kebutuhan bisnis Anda.</li>
+              <li><strong>Profesional</strong> — Standar desain rapi dan struktur kode yang baik.</li>
+              <li><strong>Transparan</strong> — Cakupan fitur, estimasi waktu, dan harga disampaikan di awal.</li>
+              <li><strong>Ramah UMKM</strong> — Solusi praktis tanpa istilah teknis yang membingungkan.</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SERVICES SECTION ==================== -->
+    <!-- ==================== D. SERVICES SECTION ==================== -->
     <section class="section section--tinted services" id="services">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">Layanan Kami</span>
-          <h2 class="section-title">Solusi Website Sesuai Kebutuhan Anda</h2>
+          <h2 class="section-title">Solusi Website Sesuai Kebutuhan Bisnis</h2>
           <p class="section-desc">
-            Pilih jenis website yang paling tepat untuk mendukung pertumbuhan bisnis, personal branding, maupun promosi produk Anda.
+            Pilih jenis website yang paling tepat untuk memperkenalkan usaha, mempromosikan produk, atau menjual secara online.
           </p>
         </div>
 
-        <div class="services__grid">
-          <article class="service-card reveal">
-            <div class="service-card__icon">
-              <i data-lucide="building-2" aria-hidden="true"></i>
-            </div>
-            <h3 class="service-card__title">Website Company Profile</h3>
-            <p class="service-card__desc">
-              Bangun citra bisnis dan perusahaan yang kredibel dengan profil usaha, layanan, visi misi, dan informasi kontak yang tertata rapi.
-            </p>
-            <a
-              href="#contact"
-              class="service-card__link"
-              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi pembuatan Website Company Profile."
-            >
-              <span>Konsultasi Layanan</span>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </article>
+        <div class="services__grid" id="services-grid"></div>
+      </div>
+    </section>
 
-          <article class="service-card reveal reveal--delay-1">
-            <div class="service-card__icon">
-              <i data-lucide="rocket" aria-hidden="true"></i>
-            </div>
-            <h3 class="service-card__title">Website Landing Page</h3>
-            <p class="service-card__desc">
-              Halaman fokus promosi produk, jasa, atau campaign iklan dengan struktur pesan yang jelas dan ajakan bertindak yang efektif.
-            </p>
-            <a
-              href="#contact"
-              class="service-card__link"
-              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi pembuatan Website Landing Page."
-            >
-              <span>Konsultasi Layanan</span>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </article>
+    <!-- ==================== E. PORTFOLIO SECTION ==================== -->
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Portofolio &amp; Demo Konsep</span>
+          <h2 class="section-title">Contoh Tampilan Website yang Dapat Anda Miliki</h2>
+          <p class="section-desc">
+            Berikut adalah contoh konsep demo interaktif yang bisa Anda buka langsung untuk melihat kualitas tampilan dan alur navigasi sebelum memesan.
+          </p>
+        </div>
 
-          <article class="service-card reveal reveal--delay-2">
-            <div class="service-card__icon">
-              <i data-lucide="shopping-bag" aria-hidden="true"></i>
-            </div>
-            <h3 class="service-card__title">Website Toko Online</h3>
-            <p class="service-card__desc">
-              Tampilkan produk unggulan dengan kategori yang mudah ditelusuri, tampilan menarik, dan alur pemesanan yang praktis bagi pelanggan.
-            </p>
-            <a
-              href="#contact"
-              class="service-card__link"
-              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi pembuatan Website Toko Online."
-            >
-              <span>Konsultasi Layanan</span>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </article>
+        <div class="portfolio__grid" id="portfolio-grid"></div>
+      </div>
+    </section>
 
-          <article class="service-card reveal">
-            <div class="service-card__icon">
-              <i data-lucide="briefcase" aria-hidden="true"></i>
-            </div>
-            <h3 class="service-card__title">Website Portfolio</h3>
-            <p class="service-card__desc">
-              Wadah profesional bagi kreator, freelancer, desainer, maupun developer untuk memamerkan karya terbaik dan menarik klien baru.
-            </p>
-            <a
-              href="#contact"
-              class="service-card__link"
-              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi pembuatan Website Portfolio."
-            >
-              <span>Konsultasi Layanan</span>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </article>
+    <!-- ==================== F. PRICING SECTION ==================== -->
+    <section class="section section--tinted pricing" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Paket Harga Transparan</span>
+          <h2 class="section-title">Pilih Paket Pembuatan Website</h2>
+          <p class="section-desc">
+            Investasi yang jelas sesuai skala usaha Anda, tanpa biaya tersembunyi.
+          </p>
+        </div>
 
-          <article class="service-card reveal reveal--delay-1">
-            <div class="service-card__icon">
-              <i data-lucide="layout-grid" aria-hidden="true"></i>
-            </div>
-            <h3 class="service-card__title">Website Katalog Produk</h3>
-            <p class="service-card__desc">
-              Etalase digital yang rapi untuk menampilkan daftar produk, spesifikasi, dan tombol pemesanan langsung ke WhatsApp bisnis Anda.
-            </p>
-            <a
-              href="#contact"
-              class="service-card__link"
-              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi pembuatan Website Katalog Produk."
-            >
-              <span>Konsultasi Layanan</span>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </article>
+        <div class="pricing__grid" id="pricing-grid"></div>
 
-          <article class="service-card reveal reveal--delay-2">
-            <div class="service-card__icon">
-              <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+        <!-- Custom & Disclosure Box -->
+        <div class="pricing__notes reveal">
+          <div class="pricing-custom-card">
+            <div>
+              <span class="badge badge--accent">Kebutuhan Khusus</span>
+              <h3 class="pricing-custom-card__title">Butuh Fitur atau Sistem Custom?</h3>
+              <p class="pricing-custom-card__text">
+                Harga disesuaikan dengan kebutuhan dan kompleksitas proyek. Diskusikan alur bisnis atau fitur khusus Anda bersama tim kami.
+              </p>
             </div>
-            <h3 class="service-card__title">Custom Website</h3>
-            <p class="service-card__desc">
-              Punya konsep unik atau kebutuhan fitur khusus? Kami rancang dan kembangkan website secara custom mengikuti alur bisnis Anda.
-            </p>
             <a
               href="#contact"
-              class="service-card__link"
-              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi pembuatan Custom Website."
+              class="btn btn--primary"
+              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi penawaran untuk Custom Website."
             >
-              <span>Konsultasi Layanan</span>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <span>Konsultasi Custom Website</span>
             </a>
-          </article>
+          </div>
+
+          <div class="pricing__disclosures">
+            <p><i data-lucide="info" aria-hidden="true"></i> <span>Domain dan hosting belum termasuk dalam harga paket kecuali dikonfirmasi dan disepakati sebelumnya.</span></p>
+            <p><i data-lucide="info" aria-hidden="true"></i> <span>Fitur pembayaran online (payment gateway) dan sistem kompleks dikenakan penawaran terpisah sesuai spesifikasi proyek.</span></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TEMPLATE SHOWCASE SECTION ==================== -->
+    <!-- ==================== TEMPLATE GALLERY SECTION ==================== -->
     <section class="section templates" id="templates">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">Katalog Template</span>
-          <h2 class="section-title">Jelajahi Pilihan Template Website</h2>
+          <span class="section-tag">Galeri Template</span>
+          <h2 class="section-title">Jelajahi Katalog Template Website</h2>
           <p class="section-desc">
-            Temukan inspirasi desain website siap pakai yang dapat disesuaikan dengan identitas brand, warna, konten, dan kebutuhan bisnis Anda.
+            Temukan inspirasi desain sesuai bidang usaha Anda. Warna, foto, dan konten dapat disesuaikan dengan identitas brand Anda.
           </p>
         </div>
 
-        <!-- Category Filter Tabs -->
         <div class="filter-bar reveal" role="tablist" aria-label="Filter Kategori Template" id="template-filters">
-          <button type="button" class="filter-btn is-active" data-category="All" role="tab" aria-selected="true">
-            All Templates
-          </button>
-          <button type="button" class="filter-btn" data-category="Business" role="tab" aria-selected="false">
-            Business
-          </button>
-          <button type="button" class="filter-btn" data-category="Food & Beverage" role="tab" aria-selected="false">
-            Food &amp; Beverage
-          </button>
-          <button type="button" class="filter-btn" data-category="E-Commerce" role="tab" aria-selected="false">
-            E-Commerce
-          </button>
-          <button type="button" class="filter-btn" data-category="Portfolio" role="tab" aria-selected="false">
-            Portfolio
-          </button>
-          <button type="button" class="filter-btn" data-category="Landing Page" role="tab" aria-selected="false">
-            Landing Page
-          </button>
+          <button type="button" class="filter-btn is-active" data-category="All" role="tab" aria-selected="true">All Templates</button>
+          <button type="button" class="filter-btn" data-category="Business" role="tab" aria-selected="false">Business</button>
+          <button type="button" class="filter-btn" data-category="Restaurant" role="tab" aria-selected="false">Restaurant</button>
+          <button type="button" class="filter-btn" data-category="E-Commerce" role="tab" aria-selected="false">E-Commerce</button>
+          <button type="button" class="filter-btn" data-category="Personal" role="tab" aria-selected="false">Personal</button>
+          <button type="button" class="filter-btn" data-category="Education" role="tab" aria-selected="false">Education</button>
+          <button type="button" class="filter-btn" data-category="Landing Page" role="tab" aria-selected="false">Landing Page</button>
         </div>
 
-        <!-- Dynamic Template Grid -->
         <div class="templates__grid" id="templates-grid" aria-live="polite"></div>
 
-        <!-- Empty State (shown if a filter has no templates) -->
         <div class="templates__empty" id="templates-empty" hidden>
           <i data-lucide="folder-search" aria-hidden="true"></i>
           <h3>Belum ada template pada kategori ini</h3>
-          <p>Silakan pilih kategori lain atau konsultasikan kebutuhan desain custom bersama tim KaryaSite.</p>
+          <p>Silakan pilih kategori lain atau konsultasikan desain khusus bersama tim KaryaSite.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== WHY CHOOSE US SECTION ==================== -->
-    <section class="section section--navy why-us" id="why-us">
+    <!-- ==================== G. WORKFLOW SECTION ==================== -->
+    <section class="section section--navy process" id="workflow">
       <div class="container">
         <div class="section-header section-header--light reveal">
-          <span class="section-tag section-tag--light">Keunggulan Kami</span>
-          <h2 class="section-title">Kenapa Memilih KaryaSite?</h2>
+          <span class="section-tag section-tag--light">Alur Pengerjaan</span>
+          <h2 class="section-title">5 Tahap Pembuatan Website di KaryaSite</h2>
           <p class="section-desc">
-            Kami berkomitmen menghadirkan hasil kerja yang rapi, komunikatif, dan tepat guna bagi perkembangan bisnis Anda.
-          </p>
-        </div>
-
-        <div class="why-us__grid">
-          <article class="why-card reveal">
-            <div class="why-card__icon">
-              <i data-lucide="sparkles" aria-hidden="true"></i>
-            </div>
-            <h3 class="why-card__title">Desain modern dan menarik</h3>
-            <p class="why-card__text">
-              Tampilan visual bersih dan elegan yang membantu membangun kesan pertama yang profesional di mata pengunjung.
-            </p>
-          </article>
-
-          <article class="why-card reveal reveal--delay-1">
-            <div class="why-card__icon">
-              <i data-lucide="smartphone" aria-hidden="true"></i>
-            </div>
-            <h3 class="why-card__title">Responsive di berbagai perangkat</h3>
-            <p class="why-card__text">
-              Tata letak menyesuaikan secara optimal pada layar desktop, tablet, maupun smartphone.
-            </p>
-          </article>
-
-          <article class="why-card reveal reveal--delay-2">
-            <div class="why-card__icon">
-              <i data-lucide="code-2" aria-hidden="true"></i>
-            </div>
-            <h3 class="why-card__title">Struktur website yang rapi</h3>
-            <p class="why-card__text">
-              Dibangun dengan semantic HTML, hierarki konten yang jelas, dan kode yang mudah dikembangkan di masa depan.
-            </p>
-          </article>
-
-          <article class="why-card reveal">
-            <div class="why-card__icon">
-              <i data-lucide="palette" aria-hidden="true"></i>
-            </div>
-            <h3 class="why-card__title">Dapat disesuaikan dengan kebutuhan</h3>
-            <p class="why-card__text">
-              Warna, tipografi, bagian halaman, hingga fitur dapat dikustomisasi mengikuti identitas brand Anda.
-            </p>
-          </article>
-
-          <article class="why-card reveal reveal--delay-1">
-            <div class="why-card__icon">
-              <i data-lucide="messages-square" aria-hidden="true"></i>
-            </div>
-            <h3 class="why-card__title">Komunikasi yang mudah</h3>
-            <p class="why-card__text">
-              Diskusi langsung yang ramah dan responsif agar setiap ide dan masukan Anda tersampaikan dengan baik.
-            </p>
-          </article>
-
-          <article class="why-card reveal reveal--delay-2">
-            <div class="why-card__icon">
-              <i data-lucide="heart-handshake" aria-hidden="true"></i>
-            </div>
-            <h3 class="why-card__title">Fokus pada kebutuhan pelanggan</h3>
-            <p class="why-card__text">
-              Setiap keputusan desain dan struktur diarahkan untuk mendukung tujuan bisnis serta kenyamanan pengguna Anda.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== WORK PROCESS SECTION ==================== -->
-    <section class="section process" id="process">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Alur Pengerjaan</span>
-          <h2 class="section-title">Proses Pengerjaan yang Terstruktur</h2>
-          <p class="section-desc">
-            Lima langkah jelas dan transparan dari tahap diskusi awal hingga website bisnis Anda siap dipublikasikan.
+            Proses pengerjaan yang jelas dan terarah agar website Anda selesai tepat waktu sesuai kebutuhan.
           </p>
         </div>
 
@@ -546,52 +481,81 @@
             <div class="process-step__number">01</div>
             <div class="process-step__body">
               <h3 class="process-step__title">Konsultasi</h3>
-              <p class="process-step__text">
-                Diskusi mengenai tujuan website, target audiens, referensi tampilan, serta kebutuhan fitur bisnis Anda.
-              </p>
+              <p class="process-step__text">Diskusi tujuan website, paket yang sesuai, serta target audiens bisnis Anda.</p>
             </div>
           </li>
-
           <li class="process-step reveal reveal--delay-1">
             <div class="process-step__number">02</div>
             <div class="process-step__body">
-              <h3 class="process-step__title">Menentukan Konsep</h3>
-              <p class="process-step__text">
-                Menyusun struktur halaman, memilih template atau arahan desain, serta menyepakati materi konten yang diperlukan.
-              </p>
+              <h3 class="process-step__title">Perencanaan</h3>
+              <p class="process-step__text">Menyusun struktur halaman, pilihan konsep desain, dan pengumpulan materi konten.</p>
             </div>
           </li>
-
           <li class="process-step reveal reveal--delay-2">
             <div class="process-step__number">03</div>
             <div class="process-step__body">
-              <h3 class="process-step__title">Proses Desain dan Development</h3>
-              <p class="process-step__text">
-                Merancang antarmuka dan membangun website dengan tampilan responsif, rapi, dan optimal di berbagai perangkat.
-              </p>
+              <h3 class="process-step__title">Desain dan Pengembangan</h3>
+              <p class="process-step__text">Membangun tampilan website yang modern, responsif di HP, dan cepat diakses.</p>
             </div>
           </li>
-
           <li class="process-step reveal">
             <div class="process-step__number">04</div>
             <div class="process-step__body">
               <h3 class="process-step__title">Review dan Revisi</h3>
-              <p class="process-step__text">
-                Anda meninjau hasil website dan memberikan masukan untuk penyempurnaan sebelum tahap peluncuran.
-              </p>
+              <p class="process-step__text">Anda meninjau hasil website dan mengajukan revisi sesuai cakupan paket.</p>
             </div>
           </li>
-
           <li class="process-step reveal reveal--delay-1">
             <div class="process-step__number">05</div>
             <div class="process-step__body">
-              <h3 class="process-step__title">Website Siap Dipublikasikan</h3>
-              <p class="process-step__text">
-                Setelah finalisasi selesai, website siap digunakan dan dipublikasikan untuk mendukung kehadiran digital Anda.
-              </p>
+              <h3 class="process-step__title">Launching</h3>
+              <p class="process-step__text">Website final siap dipublikasikan dan dibagikan ke pelanggan Anda.</p>
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ==================== H. FAQ SECTION ==================== -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Pertanyaan Umum</span>
+          <h2 class="section-title">Hal yang Sering Ditanyakan (FAQ)</h2>
+          <p class="section-desc">
+            Temukan jawaban cepat seputar biaya, durasi pengerjaan, domain/hosting, hingga proses pemesanan website.
+          </p>
+        </div>
+
+        <div class="faq__list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== I. FINAL CTA SECTION ==================== -->
+    <section class="final-cta">
+      <div class="container">
+        <div class="final-cta__box reveal">
+          <div class="final-cta__content">
+            <span class="badge badge--accent">Mulai Sekarang</span>
+            <h2 class="final-cta__title">Siap Membawa Bisnis Anda Online Secara Profesional?</h2>
+            <p class="final-cta__desc">
+              Konsultasikan kebutuhan website Anda secara gratis bersama tim KaryaSite. Kami bantu pilihkan solusi yang paling pas untuk usaha Anda.
+            </p>
+          </div>
+          <div class="final-cta__actions">
+            <a
+              href="#contact"
+              class="btn btn--accent btn--lg"
+              data-wa-trigger="Halo KaryaSite, saya ingin konsultasi gratis pembuatan website untuk bisnis saya."
+            >
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <span>Konsultasi Gratis via WhatsApp</span>
+            </a>
+            <a href="#pricing" class="btn btn--outline-light btn--lg">
+              <span>Lihat Paket Harga</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -603,17 +567,11 @@
             <span class="section-tag">Hubungi Kami</span>
             <h2 class="section-title">Punya Ide Website? Mari Wujudkan Bersama!</h2>
             <p class="contact__desc">
-              Ceritakan kebutuhan website Anda dan mari mulai membangun kehadiran digital bisnis Anda.
+              Ceritakan kebutuhan website Anda melalui WhatsApp, Instagram, Email, atau formulir di samping.
             </p>
 
             <div class="contact__channels">
-              <a
-                href="#"
-                class="contact-channel contact-channel--wa"
-                id="contact-wa-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="#" class="contact-channel contact-channel--wa" id="contact-wa-link" target="_blank" rel="noopener noreferrer">
                 <div class="contact-channel__icon">
                   <i data-lucide="message-circle" aria-hidden="true"></i>
                 </div>
@@ -624,13 +582,7 @@
                 <i data-lucide="arrow-up-right" class="contact-channel__arrow" aria-hidden="true"></i>
               </a>
 
-              <a
-                href="#"
-                class="contact-channel"
-                id="contact-ig-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="#" class="contact-channel" id="contact-ig-link" target="_blank" rel="noopener noreferrer">
                 <div class="contact-channel__icon">
                   <i data-lucide="instagram" aria-hidden="true"></i>
                 </div>
@@ -656,50 +608,33 @@
 
           <div class="contact__form-wrap reveal reveal--delay-1">
             <form class="contact-form" id="contact-form" novalidate>
-              <h3 class="contact-form__title">Kirim Pesan Singkat</h3>
+              <h3 class="contact-form__title">Formulir Konsultasi Website</h3>
               <p class="contact-form__subtitle">
-                Isi form di bawah ini untuk langsung terhubung ke WhatsApp KaryaSite.
+                Isi data singkat di bawah ini untuk langsung mengirim detail kebutuhan Anda ke WhatsApp KaryaSite.
               </p>
 
               <div class="form-group">
                 <label for="input-name" class="form-label">Nama Lengkap <span aria-hidden="true">*</span></label>
-                <input
-                  type="text"
-                  id="input-name"
-                  name="name"
-                  class="form-control"
-                  placeholder="Contoh: Budi Santoso"
-                  autocomplete="name"
-                  required
-                />
+                <input type="text" id="input-name" name="name" class="form-control" placeholder="Contoh: Budi Santoso" autocomplete="name" required />
                 <span class="form-error" id="error-name" role="alert"></span>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="input-email" class="form-label">Email <span aria-hidden="true">*</span></label>
-                  <input
-                    type="email"
-                    id="input-email"
-                    name="email"
-                    class="form-control"
-                    placeholder="nama@email.com"
-                    autocomplete="email"
-                    required
-                  />
+                  <input type="email" id="input-email" name="email" class="form-control" placeholder="nama@email.com" autocomplete="email" required />
                   <span class="form-error" id="error-email" role="alert"></span>
                 </div>
 
                 <div class="form-group">
-                  <label for="input-service" class="form-label">Kebutuhan Website <span aria-hidden="true">*</span></label>
+                  <label for="input-service" class="form-label">Kebutuhan / Paket <span aria-hidden="true">*</span></label>
                   <select id="input-service" name="service" class="form-control" required>
-                    <option value="">Pilih layanan...</option>
-                    <option value="Website Company Profile">Website Company Profile</option>
-                    <option value="Website Landing Page">Website Landing Page</option>
-                    <option value="Website Toko Online">Website Toko Online</option>
-                    <option value="Website Portfolio">Website Portfolio</option>
-                    <option value="Website Katalog Produk">Website Katalog Produk</option>
+                    <option value="">Pilih layanan atau paket...</option>
+                    <option value="Paket Starter (Rp499.000)">Paket Starter (Rp499.000)</option>
+                    <option value="Paket Business (Rp899.000)">Paket Business (Rp899.000)</option>
+                    <option value="Paket Online Store (Rp1.499.000)">Paket Online Store (Rp1.499.000)</option>
                     <option value="Custom Website">Custom Website</option>
+                    <option value="Konsultasi Umum">Konsultasi Umum</option>
                   </select>
                   <span class="form-error" id="error-service" role="alert"></span>
                 </div>
@@ -707,20 +642,13 @@
 
               <div class="form-group">
                 <label for="input-message" class="form-label">Ceritakan Kebutuhan Anda <span aria-hidden="true">*</span></label>
-                <textarea
-                  id="input-message"
-                  name="message"
-                  class="form-control form-control--textarea"
-                  rows="4"
-                  placeholder="Jelaskan singkat jenis usaha, referensi template, atau fitur yang Anda inginkan..."
-                  required
-                ></textarea>
+                <textarea id="input-message" name="message" class="form-control form-control--textarea" rows="4" placeholder="Jelaskan jenis usaha, contoh website yang disukai, atau fitur yang dibutuhkan..." required></textarea>
                 <span class="form-error" id="error-message" role="alert"></span>
               </div>
 
               <button type="submit" class="btn btn--primary btn--lg btn--full">
                 <i data-lucide="send" aria-hidden="true"></i>
-                <span>Kirim via WhatsApp</span>
+                <span>Kirim Konsultasi via WhatsApp</span>
               </button>
 
               <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
@@ -731,25 +659,18 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== J. FOOTER ==================== -->
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="#home" class="brand brand--light" aria-label="KaryaSite">
-            <img
-              src="assets/logo/karyasite-logo.svg"
-              alt="Logo KaryaSite"
-              class="brand__logo"
-              width="36"
-              height="36"
-              loading="lazy"
-            />
+            <img src="assets/logo/karyasite-logo.svg" alt="Logo KaryaSite" class="brand__logo" width="36" height="36" loading="lazy" />
             <span class="brand__text">Karya<span class="brand__accent">Site</span></span>
           </a>
           <p class="footer__slogan">Dari Ide Menjadi Website.</p>
           <p class="footer__desc">
-            Membantu UMKM, pemilik bisnis, perusahaan, kreator, dan freelancer membangun kehadiran digital yang profesional.
+            Penyedia jasa pembuatan website profesional untuk membantu UMKM, bisnis lokal, perusahaan, kreator, dan individu berkembang secara digital.
           </p>
         </div>
 
@@ -759,7 +680,10 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#pricing">Pricing</a></li>
             <li><a href="#templates">Templates</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
@@ -767,17 +691,17 @@
         <div class="footer__col">
           <h3 class="footer__heading">Layanan</h3>
           <ul class="footer__links">
-            <li><a href="#services">Website Company Profile</a></li>
-            <li><a href="#services">Website Landing Page</a></li>
-            <li><a href="#services">Website Toko Online</a></li>
-            <li><a href="#services">Website Portfolio</a></li>
-            <li><a href="#services">Website Katalog Produk</a></li>
+            <li><a href="#services">Company Profile</a></li>
+            <li><a href="#services">Landing Page</a></li>
+            <li><a href="#services">Online Store</a></li>
+            <li><a href="#services">Portfolio Website</a></li>
+            <li><a href="#services">Product Catalog</a></li>
             <li><a href="#services">Custom Website</a></li>
           </ul>
         </div>
 
         <div class="footer__col">
-          <h3 class="footer__heading">Terhubung</h3>
+          <h3 class="footer__heading">Kontak &amp; Sosial</h3>
           <ul class="footer__links">
             <li>
               <a href="#" id="footer-ig-link" target="_blank" rel="noopener noreferrer" class="footer__social-link">
@@ -808,14 +732,7 @@
   </footer>
 
   <!-- ==================== TEMPLATE DETAIL MODAL ==================== -->
-  <div
-    class="modal"
-    id="template-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-    hidden
-  >
+  <div class="modal" id="template-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal__backdrop" data-modal-close></div>
     <div class="modal__dialog" role="document">
       <button type="button" class="modal__close" id="modal-close-btn" aria-label="Tutup detail template" data-modal-close>
@@ -843,25 +760,13 @@
           </div>
 
           <div class="modal__actions">
-            <a
-              href="#"
-              class="btn btn--outline-dark"
-              id="modal-demo-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="#" class="btn btn--outline-dark" id="modal-demo-btn" target="_blank" rel="noopener noreferrer">
               <i data-lucide="external-link" aria-hidden="true"></i>
-              <span>Live Demo</span>
+              <span>Live Preview</span>
             </a>
-            <a
-              href="#"
-              class="btn btn--primary"
-              id="modal-order-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="#" class="btn btn--primary" id="modal-order-btn" target="_blank" rel="noopener noreferrer">
               <i data-lucide="message-circle" aria-hidden="true"></i>
-              <span>Pesan Template / Konsultasi Custom</span>
+              <span>Konsultasi Template Ini</span>
             </a>
           </div>
         </div>
@@ -869,21 +774,12 @@
     </div>
   </div>
 
-  <!-- ==================== BACK TO TOP BUTTON ==================== -->
-  <button
-    type="button"
-    class="back-to-top"
-    id="back-to-top"
-    aria-label="Kembali ke atas"
-    title="Kembali ke atas"
-  >
+  <!-- ==================== BACK TO TOP ==================== -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
     <i data-lucide="arrow-up" aria-hidden="true"></i>
   </button>
 
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
-
-  <!-- Data & Main Script -->
   <script src="js/templates.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
