@@ -24,6 +24,18 @@
   const pricing = Array.isArray(window.PRICING_DATA) ? window.PRICING_DATA : [];
   const templates = Array.isArray(window.TEMPLATES_DATA) ? window.TEMPLATES_DATA : [];
   const faqs = Array.isArray(window.FAQ_DATA) ? window.FAQ_DATA : [];
+  const articles = Array.isArray(window.ARTICLES_DATA) ? window.ARTICLES_DATA : [];
+
+  window.KaryaSiteAnalytics = {
+    track(eventName, payload) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, payload || {});
+      }
+      if (typeof window.va === 'function') {
+        window.va('event', { name: eventName, data: payload || {} });
+      }
+    },
+  };
 
   /* ==================== HELPERS ==================== */
   function buildWhatsAppUrl(message) {
@@ -61,6 +73,8 @@
       { id: 'footer-wa-link', attr: 'href', val: defaultWaUrl },
       { id: 'footer-email-link', attr: 'href', val: `mailto:${config.email}` },
       { id: 'footer-email-display', prop: 'textContent', val: config.email },
+      { id: 'floating-wa', attr: 'href', val: defaultWaUrl },
+      { id: 'article-modal-wa', attr: 'href', val: defaultWaUrl },
     ];
 
     bindings.forEach((b) => {
@@ -93,6 +107,7 @@
         <h3 class="service-card__title">${srv.title}</h3>
         <p class="service-card__desc">${srv.description}</p>
         ${srv.suitableFor ? `<p class="service-card__audience">${srv.suitableFor}</p>` : ''}
+        ${srv.benefit ? `<p class="service-card__benefit">${srv.benefit}</p>` : ''}
         <ul class="service-card__features">
           ${(srv.features || [])
             .map((feat) => `<li><i data-lucide="check" aria-hidden="true"></i><span>${feat}</span></li>`)
@@ -116,12 +131,15 @@
 
   function renderPortfolio() {
     const grid = document.getElementById('portfolio-grid');
+    const filterButtons = document.querySelectorAll('#portfolio-filters .filter-btn');
     if (!grid || !portfolio.length) return;
 
-    grid.innerHTML = portfolio
-      .map(
-        (item, idx) => `
-      <article class="portfolio-card reveal ${idx === 1 ? 'reveal--delay-1' : idx === 2 ? 'reveal--delay-2' : ''}">
+    function drawPortfolio(cat) {
+      const list = cat === 'All' ? portfolio : portfolio.filter((item) => item.category === cat);
+      grid.innerHTML = list
+        .map(
+          (item) => `
+      <article class="portfolio-card">
         <div class="portfolio-card__media">
           <img
             src="${item.image}"
@@ -134,16 +152,24 @@
           <span class="badge badge--demo portfolio-card__badge">${item.badge}</span>
         </div>
         <div class="portfolio-card__body">
-          <div><span class="badge">${item.category}</span></div>
+          <div class="template-card__meta">
+            <span class="badge">${item.category}</span>
+            <button type="button" class="template-card__status" data-portfolio-detail-id="${item.id}" style="color: var(--color-blue); text-decoration: underline;">
+              Detail Project
+            </button>
+          </div>
           <h3 class="portfolio-card__title">${item.title}</h3>
           <p class="portfolio-card__desc">${item.description}</p>
           <div class="portfolio-card__highlights">
             ${(item.highlights || []).map((h) => `<span>${h}</span>`).join('')}
           </div>
+          <div class="template-card__tech">
+            ${(item.techStack || []).map((t) => `<span>${t}</span>`).join('')}
+          </div>
           <div class="portfolio-card__actions">
             <a href="${item.previewUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark btn--sm">
               <i data-lucide="external-link" aria-hidden="true"></i>
-              <span>Live Preview</span>
+              <span>Live Demo</span>
             </a>
             <a
               href="${buildWhatsAppUrl(`Halo KaryaSite, saya tertarik dengan contoh ${item.title} dan ingin konsultasi.`)}"
@@ -158,8 +184,44 @@
         </div>
       </article>
     `
-      )
-      .join('');
+        )
+        .join('');
+      refreshIcons();
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-portfolio-cat') || 'All';
+        filterButtons.forEach((b) => {
+          const isSelected = b === btn;
+          b.classList.toggle('is-active', isSelected);
+          b.setAttribute('aria-selected', String(isSelected));
+        });
+        drawPortfolio(selected);
+      });
+    });
+
+    grid.addEventListener('click', (e) => {
+      const detailBtn = e.target.closest('[data-portfolio-detail-id]');
+      if (!detailBtn) return;
+      const found = portfolio.find((p) => p.id === detailBtn.getAttribute('data-portfolio-detail-id'));
+      if (found) {
+        openTemplateModal(
+          {
+            name: found.title,
+            category: found.category,
+            description: found.description,
+            image: found.image,
+            demoUrl: found.previewUrl,
+            features: found.features || found.highlights || [],
+            techStack: found.techStack || [],
+          },
+          detailBtn
+        );
+      }
+    });
+
+    drawPortfolio('All');
   }
 
   function renderPricing() {
@@ -345,6 +407,7 @@
           </button>
         </div>
         <h3 class="template-card__title">${template.name}</h3>
+        ${template.priceLabel ? `<div class="template-card__price">${template.priceLabel}</div>` : ''}
         <p class="template-card__desc">${template.description}</p>
         <ul class="template-card__features">
           ${(template.features || [])
@@ -377,11 +440,25 @@
     const grid = document.getElementById('templates-grid');
     const emptyState = document.getElementById('templates-empty');
     const filterButtons = document.querySelectorAll('#template-filters .filter-btn');
+    const searchInput = document.getElementById('template-search-input');
 
     if (!grid) return;
 
-    function renderTemplates(category) {
-      const filtered = category === 'All' ? templates : templates.filter((item) => item.category === category);
+    let currentCategory = 'All';
+    let currentQuery = '';
+
+    function renderTemplates() {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = templates.filter((item) => {
+        const matchesCat = currentCategory === 'All' || item.category === currentCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [item.name, item.category, item.description, ...(item.features || [])]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
       grid.innerHTML = '';
 
       if (filtered.length === 0) {
@@ -398,15 +475,23 @@
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const selectedCategory = btn.getAttribute('data-category') || 'All';
+        currentCategory = btn.getAttribute('data-category') || 'All';
         filterButtons.forEach((b) => {
           const isSelected = b === btn;
           b.classList.toggle('is-active', isSelected);
           b.setAttribute('aria-selected', String(isSelected));
         });
-        renderTemplates(selectedCategory);
+        window.KaryaSiteAnalytics.track('filter_template', { category: currentCategory });
+        renderTemplates();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        currentQuery = e.target.value || '';
+        renderTemplates();
+      });
+    }
 
     grid.addEventListener('click', (e) => {
       const detailBtn = e.target.closest('[data-detail-id]');
@@ -418,16 +503,74 @@
     const resetBtn = document.getElementById('reset-template-filter');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
+        currentCategory = 'All';
+        currentQuery = '';
+        if (searchInput) searchInput.value = '';
         filterButtons.forEach((b) => {
           const isAll = b.getAttribute('data-category') === 'All';
           b.classList.toggle('is-active', isAll);
           b.setAttribute('aria-selected', String(isAll));
         });
-        renderTemplates('All');
+        renderTemplates();
       });
     }
 
-    renderTemplates('All');
+    renderTemplates();
+  }
+
+  /* ==================== ARTICLES / SEO GUIDES ==================== */
+  function initArticles() {
+    const grid = document.getElementById('articles-grid');
+    const modal = document.getElementById('article-modal');
+    if (!grid || !articles.length) return;
+
+    grid.innerHTML = articles
+      .map(
+        (art) => `
+      <article class="article-card">
+        <div class="article-card__meta">
+          <span class="badge">${art.tag}</span>
+          <span>${art.readTime}</span>
+        </div>
+        <h3 class="article-card__title">${art.title}</h3>
+        <p class="article-card__summary">${art.summary}</p>
+        <button type="button" class="btn btn--outline-dark btn--sm" data-article-id="${art.id}">
+          <span>Baca Panduan</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </article>
+    `
+      )
+      .join('');
+
+    function closeArticleModal() {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+    }
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-article-id]');
+      if (!btn || !modal) return;
+      const art = articles.find((a) => a.id === btn.getAttribute('data-article-id'));
+      if (!art) return;
+
+      document.getElementById('article-modal-tag').textContent = `${art.tag} • ${art.readTime}`;
+      document.getElementById('article-modal-title').textContent = art.title;
+      document.getElementById('article-modal-content').innerHTML = art.content.map((p) => `<p>${p}</p>`).join('');
+
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      refreshIcons();
+      document.getElementById('article-close-btn').focus();
+    });
+
+    if (modal) {
+      modal.querySelectorAll('[data-article-close]').forEach((el) => el.addEventListener('click', closeArticleModal));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) closeArticleModal();
+      });
+    }
   }
 
   /* ==================== TEMPLATE DETAIL MODAL ==================== */
@@ -622,6 +765,7 @@
     renderPortfolio();
     renderPricing();
     initTemplates();
+    initArticles();
     initFaq();
     hydrateContactLinks();
     initNavigation();

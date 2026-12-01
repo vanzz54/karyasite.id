@@ -360,6 +360,17 @@
             </ul>
           </article>
         </div>
+
+        <div class="about__tech reveal">
+          <div class="about__tech-label">Standar Kualitas &amp; Teknologi:</div>
+          <ul class="about__tech-list">
+            <li><i data-lucide="code-2" aria-hidden="true"></i><span>HTML5 Semantic</span></li>
+            <li><i data-lucide="layout" aria-hidden="true"></i><span>CSS3 Grid &amp; Flexbox</span></li>
+            <li><i data-lucide="zap" aria-hidden="true"></i><span>Vanilla JS Ringan</span></li>
+            <li><i data-lucide="smartphone" aria-hidden="true"></i><span>Mobile-First Responsive</span></li>
+            <li><i data-lucide="search" aria-hidden="true"></i><span>SEO-Friendly Structure</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -389,6 +400,15 @@
           </p>
         </div>
 
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Kategori Portfolio" id="portfolio-filters">
+          <button type="button" class="filter-btn is-active" data-portfolio-cat="All" role="tab" aria-selected="true">Semua Demo</button>
+          <button type="button" class="filter-btn" data-portfolio-cat="Restoran & Kafe" role="tab" aria-selected="false">Restoran &amp; Kafe</button>
+          <button type="button" class="filter-btn" data-portfolio-cat="Toko Pakaian" role="tab" aria-selected="false">Toko Pakaian</button>
+          <button type="button" class="filter-btn" data-portfolio-cat="Company Profile" role="tab" aria-selected="false">Company Profile</button>
+          <button type="button" class="filter-btn" data-portfolio-cat="Katalog Produk" role="tab" aria-selected="false">Katalog Produk</button>
+          <button type="button" class="filter-btn" data-portfolio-cat="Bisnis Jasa Lokal" role="tab" aria-selected="false">Bisnis Jasa Lokal</button>
+        </div>
+
         <div class="portfolio__grid" id="portfolio-grid"></div>
       </div>
     </section>
@@ -405,6 +425,67 @@
         </div>
 
         <div class="pricing__grid" id="pricing-grid"></div>
+
+        <!-- Perbandingan Paket -->
+        <div class="pricing-comparison reveal" aria-label="Perbandingan Paket Harga">
+          <h3 class="pricing-comparison__title">Perbandingan Lengkap Paket</h3>
+          <div class="pricing-table-wrap">
+            <table class="pricing-table">
+              <thead>
+                <tr>
+                  <th>Fitur / Ketentuan</th>
+                  <th>Starter (Rp499.000)</th>
+                  <th>Business (Rp899.000)</th>
+                  <th>Online Store (Rp1.499.000)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Jumlah Halaman / Produk</td>
+                  <td>1 Halaman Landing Page</td>
+                  <td>Maks. 5 Halaman</td>
+                  <td>Katalog Maks. 30 Produk</td>
+                </tr>
+                <tr>
+                  <td>Desain Mobile Responsive</td>
+                  <td>Ya</td>
+                  <td>Ya</td>
+                  <td>Ya</td>
+                </tr>
+                <tr>
+                  <td>Integrasi WhatsApp &amp; Form</td>
+                  <td>Ya</td>
+                  <td>Ya</td>
+                  <td>Ya (Order WhatsApp)</td>
+                </tr>
+                <tr>
+                  <td>SEO Dasar</td>
+                  <td>Ya</td>
+                  <td>Ya</td>
+                  <td>Ya</td>
+                </tr>
+                <tr>
+                  <td>Batas Revisi Minor</td>
+                  <td>2 Kali</td>
+                  <td>3 Kali</td>
+                  <td>3 Kali</td>
+                </tr>
+                <tr>
+                  <td>Estimasi Pengerjaan</td>
+                  <td>3–5 Hari Kerja</td>
+                  <td>5–8 Hari Kerja</td>
+                  <td>7–14 Hari Kerja</td>
+                </tr>
+                <tr>
+                  <td>Domain &amp; Hosting</td>
+                  <td>Belum termasuk*</td>
+                  <td>Belum termasuk*</td>
+                  <td>Belum termasuk*</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <!-- Custom & Disclosure Box -->
         <div class="pricing__notes reveal">
@@ -443,6 +524,19 @@
           <p class="section-desc">
             Temukan inspirasi desain sesuai bidang usaha Anda. Warna, foto, dan konten dapat disesuaikan dengan identitas brand Anda.
           </p>
+        </div>
+
+        <div class="template-search reveal">
+          <label for="template-search-input" class="sr-only">Cari template website</label>
+          <div class="template-search__box">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="template-search-input"
+              class="template-search__input"
+              placeholder="Cari template berdasarkan nama, kategori, atau fitur (misal: kopi, fashion, company)..."
+            />
+          </div>
         </div>
 
         <div class="filter-bar reveal" role="tablist" aria-label="Filter Kategori Template" id="template-filters">
@@ -517,6 +611,34 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIAL & PANDUAN UMKM ==================== -->
+    <section class="section section--tinted insights" id="insights">
+      <div class="container">
+        <div class="testimonial-note reveal">
+          <div class="testimonial-note__icon">
+            <i data-lucide="award" aria-hidden="true"></i>
+          </div>
+          <div class="testimonial-note__content">
+            <span class="badge">Ulasan Klien</span>
+            <h2 class="testimonial-note__title">Komitmen Transparansi &amp; Kualitas Layanan</h2>
+            <p class="testimonial-note__text">
+              Kami hanya menampilkan ulasan asli dari klien yang telah bekerja sama dengan KaryaSite. Belum ada testimoni publik yang ditampilkan saat ini — jadilah mitra pertama kami dan bagikan pengalaman Anda.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-header reveal" style="margin-top: 64px;">
+          <span class="section-tag">Artikel &amp; Panduan</span>
+          <h2 class="section-title">Wawasan Digital untuk UMKM &amp; Bisnis Lokal</h2>
+          <p class="section-desc">
+            Baca panduan singkat untuk membantu Anda menentukan jenis website dan paket yang paling sesuai.
+          </p>
+        </div>
+
+        <div class="articles__grid" id="articles-grid"></div>
       </div>
     </section>
 
@@ -778,7 +900,47 @@
     </div>
   </div>
 
-  <!-- ==================== BACK TO TOP ==================== -->
+  <!-- ==================== ARTICLE READER MODAL ==================== -->
+  <div class="modal" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title" hidden>
+    <div class="modal__backdrop" data-article-close></div>
+    <div class="modal__dialog modal__dialog--narrow" role="document">
+      <button type="button" class="modal__close" id="article-close-btn" aria-label="Tutup artikel" data-article-close>
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <div class="article-modal__body">
+        <span class="badge" id="article-modal-tag">Panduan</span>
+        <h2 class="modal__title" id="article-modal-title">Judul Artikel</h2>
+        <div class="article-modal__content" id="article-modal-content"></div>
+        <div class="article-modal__cta">
+          <a
+            href="https://wa.me/6285169843002?text=Halo%20KaryaSite%2C%20saya%20ingin%20konsultasi%20pembuatan%20website."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+            id="article-modal-wa"
+          >
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            <span>Konsultasi Gratis via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP & BACK TO TOP ==================== -->
+  <a
+    href="https://wa.me/6285169843002?text=Halo%20KaryaSite%2C%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website."
+    class="floating-wa"
+    id="floating-wa"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp KaryaSite"
+    title="Konsultasi via WhatsApp"
+  >
+    <i data-lucide="message-circle" aria-hidden="true"></i>
+    <span class="floating-wa__label">Chat WhatsApp</span>
+  </a>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
     <i data-lucide="arrow-up" aria-hidden="true"></i>
   </button>
