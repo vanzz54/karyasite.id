@@ -10,12 +10,12 @@ window.SITE_CONFIG = {
   tagline: 'Dari Ide Menjadi Website.',
   siteUrl: 'https://karyasiteid.vercel.app',
   // Format internasional tanpa '+' atau spasi. Ganti dengan nomor WhatsApp resmi KaryaSite:
-  whatsappNumber: '6281234567890',
-  whatsappDisplay: '+62 812-3456-7890',
+  whatsappNumber: '6285169843002',
+  whatsappDisplay: '+62 851-6984-3002',
   // Username Instagram tanpa '@':
   instagramUsername: 'karyasite.id',
   // Email resmi KaryaSite:
-  email: 'halo@karyasite.id',
+  email: 'karyasite4@gmail.com',
 };
 
 window.SERVICES_DATA = [

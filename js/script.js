@@ -13,10 +13,10 @@
   'use strict';
 
   const config = window.SITE_CONFIG || {
-    whatsappNumber: '6281234567890',
-    whatsappDisplay: '+62 812-3456-7890',
+    whatsappNumber: '6285169843002',
+    whatsappDisplay: '+62 851-6984-3002',
     instagramUsername: 'karyasite.id',
-    email: 'halo@karyasite.id',
+    email: 'karyasite4@gmail.com',
   };
 
   const services = Array.isArray(window.SERVICES_DATA) ? window.SERVICES_DATA : [];
