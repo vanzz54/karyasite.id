@@ -585,6 +585,7 @@
     const modalImg = document.getElementById('modal-image');
     const modalCategory = document.getElementById('modal-category');
     const modalTitle = document.getElementById('modal-title');
+    const modalPrice = document.getElementById('modal-price');
     const modalDesc = document.getElementById('modal-desc');
     const modalFeatures = document.getElementById('modal-features');
     const modalTech = document.getElementById('modal-tech');
@@ -597,6 +598,15 @@
     }
     if (modalCategory) modalCategory.textContent = template.category;
     if (modalTitle) modalTitle.textContent = template.name;
+    if (modalPrice) {
+      if (template.priceLabel) {
+        modalPrice.textContent = template.priceLabel;
+        modalPrice.hidden = false;
+      } else {
+        modalPrice.textContent = '';
+        modalPrice.hidden = true;
+      }
+    }
     if (modalDesc) modalDesc.textContent = template.description;
     if (modalFeatures) modalFeatures.innerHTML = (template.features || []).map((f) => `<li>${f}</li>`).join('');
     if (modalTech) modalTech.innerHTML = (template.techStack || []).map((t) => `<span class="tech-pill">${t}</span>`).join('');
