@@ -92,6 +92,7 @@
         </div>
         <h3 class="service-card__title">${srv.title}</h3>
         <p class="service-card__desc">${srv.description}</p>
+        ${srv.suitableFor ? `<p class="service-card__audience">${srv.suitableFor}</p>` : ''}
         <ul class="service-card__features">
           ${(srv.features || [])
             .map((feat) => `<li><i data-lucide="check" aria-hidden="true"></i><span>${feat}</span></li>`)
@@ -102,6 +103,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="service-card__link"
+          style="margin-top: auto;"
         >
           <span>Konsultasi Layanan</span>
           <i data-lucide="arrow-up-right" aria-hidden="true"></i>
@@ -317,9 +319,9 @@
            <i data-lucide="external-link" aria-hidden="true"></i>
            <span>Live Preview</span>
          </a>`
-      : `<button type="button" class="btn btn--outline-dark btn--sm is-disabled" disabled aria-disabled="true" title="Demo belum tersedia">
-           <i data-lucide="clock" aria-hidden="true"></i>
-           <span>Demo Segera Hadir</span>
+      : `<button type="button" class="btn btn--outline-dark btn--sm" data-detail-id="${template.id}">
+           <i data-lucide="eye" aria-hidden="true"></i>
+           <span>Detail Konsep</span>
          </button>`;
 
     card.innerHTML = `
@@ -333,6 +335,7 @@
           width="640"
           height="400"
         />
+        <span class="badge badge--demo portfolio-card__badge">${template.badge || 'CONCEPT'}</span>
       </div>
       <div class="template-card__body">
         <div class="template-card__meta">
@@ -343,16 +346,25 @@
         </div>
         <h3 class="template-card__title">${template.name}</h3>
         <p class="template-card__desc">${template.description}</p>
+        <ul class="template-card__features">
+          ${(template.features || [])
+            .slice(0, 3)
+            .map((feat) => `<li><i data-lucide="check" aria-hidden="true"></i><span>${feat}</span></li>`)
+            .join('')}
+        </ul>
+        <div class="template-card__tech">
+          ${(template.techStack || []).map((t) => `<span>${t}</span>`).join('')}
+        </div>
         <div class="template-card__actions">
           ${previewControl}
           <a
-            href="${buildWhatsAppUrl(`Halo KaryaSite, saya tertarik dengan template "${template.name}" (${template.category}) dan ingin konsultasi.`)}"
+            href="${buildWhatsAppUrl(`Halo KaryaSite, saya tertarik dengan template "${template.name}" (${template.category}) dan ingin konsultasi template ini.`)}"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--primary btn--sm"
           >
             <i data-lucide="message-circle" aria-hidden="true"></i>
-            <span>Konsultasi</span>
+            <span>Konsultasi Template Ini</span>
           </a>
         </div>
       </div>
@@ -402,6 +414,18 @@
       const found = templates.find((t) => t.id === detailBtn.getAttribute('data-detail-id'));
       if (found) openTemplateModal(found, detailBtn);
     });
+
+    const resetBtn = document.getElementById('reset-template-filter');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          const isAll = b.getAttribute('data-category') === 'All';
+          b.classList.toggle('is-active', isAll);
+          b.setAttribute('aria-selected', String(isAll));
+        });
+        renderTemplates('All');
+      });
+    }
 
     renderTemplates('All');
   }

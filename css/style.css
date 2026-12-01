@@ -959,8 +959,17 @@ h1, h2, h3, h4 {
 .service-card__desc {
   color: var(--color-text-muted);
   font-size: 0.95rem;
-  margin-bottom: 24px;
-  flex: 1;
+  margin-bottom: 12px;
+}
+
+.service-card__audience {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  background-color: var(--color-light-blue);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
 }
 
 .service-card__link {
@@ -1119,6 +1128,49 @@ h1, h2, h3, h4 {
 .templates__empty h3 {
   color: var(--color-navy);
   margin-bottom: 6px;
+}
+
+.templates__empty .btn {
+  margin-top: 18px;
+}
+
+.template-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.template-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.template-card__features svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-blue);
+  flex-shrink: 0;
+}
+
+.template-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.template-card__tech span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-navy);
 }
 
 /* ==================== WHY CHOOSE US (NAVY SECTION) ==================== */
